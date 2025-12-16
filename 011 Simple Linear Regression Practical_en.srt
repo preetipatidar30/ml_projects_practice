@@ -1,0 +1,3692 @@
+1
+00:00:00,000 --> 00:00:01,000
+Hello guys!
+
+2
+00:00:01,000 --> 00:00:07,000
+So I'm quite excited that after so much of theoretical intuition understanding both linear regression
+
+3
+00:00:07,000 --> 00:00:13,000
+using gradient descent and linear regression using OLS, now we are going to implement it practically.
+
+4
+00:00:13,000 --> 00:00:15,000
+And this is what we are going to do.
+
+5
+00:00:15,000 --> 00:00:20,000
+We are going to cover both sklearn implementation and OLS implementation.
+
+6
+00:00:20,000 --> 00:00:24,000
+In this specific video we will start with a simple project.
+
+7
+00:00:24,000 --> 00:00:28,000
+And for this particular project we are just going to take a data set which has two features.
+
+8
+00:00:28,000 --> 00:00:30,000
+One is weight and height.
+
+9
+00:00:30,000 --> 00:00:33,000
+And here you can see based on some weight there is some different heights.
+
+10
+00:00:33,000 --> 00:00:34,000
+Right.
+
+11
+00:00:34,000 --> 00:00:37,000
+And this is my entire data and I've just taken 24 records.
+
+12
+00:00:37,000 --> 00:00:40,000
+In short I've just created this data set by my own.
+
+13
+00:00:40,000 --> 00:00:45,000
+And what we are going to do is that on top of this particular data set, we'll try to apply a simple
+
+14
+00:00:45,000 --> 00:00:46,000
+linear regression.
+
+15
+00:00:46,000 --> 00:00:47,000
+Right.
+
+16
+00:00:47,000 --> 00:00:49,000
+And why do I say simple linear regression?
+
+17
+00:00:49,000 --> 00:00:52,000
+Because I just have one independent feature and one dependent feature.
+
+18
+00:00:52,000 --> 00:00:55,000
+So here weight is basically my independent feature.
+
+19
+00:00:56,000 --> 00:00:59,000
+And since I need to predict height this is my dependent feature.
+
+20
+00:00:59,000 --> 00:01:04,000
+Now what I'm actually going to do over here is that, uh, I'm going to take up this specific data set,
+
+21
+00:01:04,000 --> 00:01:07,000
+and we will try to implement it with using a scalar.
+
+22
+00:01:07,000 --> 00:01:10,000
+So let's go ahead without wasting any time.
+
+23
+00:01:10,000 --> 00:01:11,000
+So here it is.
+
+24
+00:01:11,000 --> 00:01:14,000
+Uh, I'll just open my file.
+
+25
+00:01:14,000 --> 00:01:19,000
+So the first thing is that we will go and implement or import some of the libraries.
+
+26
+00:01:19,000 --> 00:01:20,000
+Right.
+
+27
+00:01:20,000 --> 00:01:25,000
+So first of all I'm going to import pandas as PD pandas is a library which will actually help you to
+
+28
+00:01:26,000 --> 00:01:30,000
+uh, read the data set from different data sources like Excel CSV sheet or.
+
+29
+00:01:30,000 --> 00:01:30,000
+Right.
+
+30
+00:01:31,000 --> 00:01:35,000
+And then I'm also going to import matplotlib.
+
+31
+00:01:36,000 --> 00:01:38,000
+Dot pyplot as plt.
+
+32
+00:01:38,000 --> 00:01:40,000
+This is for visualization purpose.
+
+33
+00:01:40,000 --> 00:01:44,000
+Apart from this I'm also going to import numpy as np.
+
+34
+00:01:44,000 --> 00:01:44,000
+Okay.
+
+35
+00:01:45,000 --> 00:01:52,000
+And guys, please uh, remember one thing that if I probably make any mistakes right, I will not,
+
+36
+00:01:52,000 --> 00:01:54,000
+uh, you know, remove that part of the video.
+
+37
+00:01:54,000 --> 00:01:59,000
+The reason is that I really want to keep all the things in this particular video should look like raw,
+
+38
+00:01:59,000 --> 00:02:04,000
+because whatever issues you are going to face, it is better that we fix it in front of you, because
+
+39
+00:02:04,000 --> 00:02:06,000
+tomorrow you may be also facing that particular issue.
+
+40
+00:02:06,000 --> 00:02:08,000
+So just a reminder.
+
+41
+00:02:08,000 --> 00:02:08,000
+Okay.
+
+42
+00:02:08,000 --> 00:02:12,000
+So next thing what I'll do I'll do matplotlib.
+
+43
+00:02:12,000 --> 00:02:18,000
+Uh, and then I will also say inline so that I can display all my visualization graph within this Jupyter
+
+44
+00:02:18,000 --> 00:02:18,000
+notebook.
+
+45
+00:02:18,000 --> 00:02:20,000
+So let me just go ahead and execute.
+
+46
+00:02:20,000 --> 00:02:25,000
+So here it says uh first error no module named matplotlib inline right.
+
+47
+00:02:25,000 --> 00:02:31,000
+So here if you see what did I import import matplotlib.pyplot as plt.
+
+48
+00:02:32,000 --> 00:02:32,000
+Right.
+
+49
+00:02:32,000 --> 00:02:36,000
+So let's see why this thing is not executing okay.
+
+50
+00:02:36,000 --> 00:02:40,000
+Import matplotlib.pyplot as plt.
+
+51
+00:02:42,000 --> 00:02:46,000
+Because here you can see clearly I have made one spelling mistake.
+
+52
+00:02:46,000 --> 00:02:47,000
+So that is the reason why I'm saying you.
+
+53
+00:02:47,000 --> 00:02:52,000
+Even though I face any kind of issue, I'm not going to remove any part of it.
+
+54
+00:02:52,000 --> 00:02:54,000
+So I'll make it matplotlib.
+
+55
+00:02:54,000 --> 00:02:58,000
+So this is the this is the far spelling mistake was there in this library.
+
+56
+00:02:58,000 --> 00:02:59,000
+So you may also face it.
+
+57
+00:02:59,000 --> 00:03:01,000
+So I'm just going to execute it now.
+
+58
+00:03:01,000 --> 00:03:07,000
+Now the next thing is that uh what I'm actually going to do, uh, here is that I will be using I will
+
+59
+00:03:07,000 --> 00:03:10,000
+be reading the data sets now to read the data set.
+
+60
+00:03:10,000 --> 00:03:15,000
+What I will do, I will write DF dot and let me just open the data set over here.
+
+61
+00:03:15,000 --> 00:03:20,000
+And here you can see the data set name is height uh dash weight dot csv.
+
+62
+00:03:20,000 --> 00:03:24,000
+And this is present in the same folder location where I'm actually working.
+
+63
+00:03:24,000 --> 00:03:24,000
+Okay.
+
+64
+00:03:24,000 --> 00:03:27,000
+So let's go ahead and read this data set.
+
+65
+00:03:27,000 --> 00:03:30,000
+So I'm going to write PD dot read underscore CSV.
+
+66
+00:03:30,000 --> 00:03:33,000
+And here I will be reading my data set.
+
+67
+00:03:33,000 --> 00:03:37,000
+And my data set is nothing but height weight dot.
+
+68
+00:03:38,000 --> 00:03:40,000
+Height, dash weight, dot csv.
+
+69
+00:03:40,000 --> 00:03:45,000
+So if it is already present in this folder location, if I probably go and click on file and open it
+
+70
+00:03:45,000 --> 00:03:48,000
+right, you'll be able to see this particular file.
+
+71
+00:03:48,000 --> 00:03:49,000
+Let me just show you.
+
+72
+00:03:49,000 --> 00:03:52,000
+So right now this are all the files that are created inside this.
+
+73
+00:03:52,000 --> 00:03:54,000
+And here you have height weight dot csv okay.
+
+74
+00:03:54,000 --> 00:03:59,000
+So if you are starting this project, after you download the file, you know, please make sure that
+
+75
+00:03:59,000 --> 00:04:02,000
+you keep that particular files on that same location.
+
+76
+00:04:02,000 --> 00:04:02,000
+Okay.
+
+77
+00:04:02,000 --> 00:04:08,000
+Now once I execute this here now I'm going to get something called as DF dot head.
+
+78
+00:04:08,000 --> 00:04:11,000
+If I see DF dot head here, you'll be able to see.
+
+79
+00:04:13,000 --> 00:04:17,000
+Here, you'll be able to see 2 in 1 inputs and one output that is weight and height.
+
+80
+00:04:17,000 --> 00:04:19,000
+So these are my two features that I'm going to use.
+
+81
+00:04:19,000 --> 00:04:24,000
+Uh, and I'm going to probably create a simple linear regression.
+
+82
+00:04:24,000 --> 00:04:30,000
+Now first of all one thing that you really need to understand what is the relationship between weight
+
+83
+00:04:30,000 --> 00:04:31,000
+and height.
+
+84
+00:04:31,000 --> 00:04:36,000
+Whenever you are probably creating a simple linear regression, it is very much important to actually
+
+85
+00:04:36,000 --> 00:04:42,000
+check how your independent and your dependent features are related, whether they are correlated properly
+
+86
+00:04:42,000 --> 00:04:42,000
+or not.
+
+87
+00:04:42,000 --> 00:04:45,000
+Okay, so one way is that I can use some scatter plots.
+
+88
+00:04:45,000 --> 00:04:46,000
+Okay.
+
+89
+00:04:46,000 --> 00:04:48,000
+And uh, here I've taken a simple data set.
+
+90
+00:04:48,000 --> 00:04:52,000
+Guys, uh, you may be thinking, Krish, why you're not doing feature engineering.
+
+91
+00:04:52,000 --> 00:04:54,000
+Is there any Nan values you have to check or not?
+
+92
+00:04:54,000 --> 00:04:58,000
+Yes, obviously you need to check, but I know in my data set I don't have any other problem.
+
+93
+00:04:58,000 --> 00:05:00,000
+And this is the first simple project.
+
+94
+00:05:00,000 --> 00:05:03,000
+So I really want to go ahead and show you most of the important steps.
+
+95
+00:05:03,000 --> 00:05:06,000
+So first of all I will go ahead with Scatter Plot.
+
+96
+00:05:06,000 --> 00:05:09,000
+In Scatter plot I will be using plt dot c scatter.
+
+97
+00:05:09,000 --> 00:05:15,000
+So scatter is a function which will actually help you to project your data points with respect to x
+
+98
+00:05:15,000 --> 00:05:16,000
+and y axis.
+
+99
+00:05:16,000 --> 00:05:17,000
+That is your weight and height.
+
+100
+00:05:17,000 --> 00:05:22,000
+So I just want to see how what kind of relationship is there when we scatter the data points.
+
+101
+00:05:22,000 --> 00:05:24,000
+So here I'm going to use DF of.
+
+102
+00:05:25,000 --> 00:05:26,000
+Wait.
+
+103
+00:05:27,000 --> 00:05:30,000
+And then I'm also going to use the off off height.
+
+104
+00:05:30,000 --> 00:05:31,000
+Right.
+
+105
+00:05:31,000 --> 00:05:34,000
+So height I think it is capital.
+
+106
+00:05:34,000 --> 00:05:35,000
+So height.
+
+107
+00:05:35,000 --> 00:05:40,000
+Now when I display this you can see that over here right in this.
+
+108
+00:05:40,000 --> 00:05:46,000
+If you see this specific plot here, you can see on the x axis I've taken the off off height right on
+
+109
+00:05:46,000 --> 00:05:48,000
+the y axis I've taken the off off, uh, sorry.
+
+110
+00:05:48,000 --> 00:05:51,000
+In the x axis, I've actually taken the off off weight in the y axis.
+
+111
+00:05:51,000 --> 00:05:53,000
+I've actually taken the off off height.
+
+112
+00:05:53,000 --> 00:05:55,000
+Now let me just put some axis also.
+
+113
+00:05:55,000 --> 00:05:57,000
+So I'll write plt dot x label.
+
+114
+00:05:58,000 --> 00:05:59,000
+Okay.
+
+115
+00:05:59,000 --> 00:06:02,000
+Um, and here I'm basically going to put it as.
+
+116
+00:06:02,000 --> 00:06:03,000
+Wait.
+
+117
+00:06:04,000 --> 00:06:09,000
+Well, I'm just labeling the x and y label so that it'll look better for you.
+
+118
+00:06:09,000 --> 00:06:10,000
+PLT dot y label.
+
+119
+00:06:10,000 --> 00:06:13,000
+And here is specifically my height.
+
+120
+00:06:13,000 --> 00:06:14,000
+Okay.
+
+121
+00:06:16,000 --> 00:06:18,000
+Let's go ahead and plot it.
+
+122
+00:06:18,000 --> 00:06:18,000
+Now.
+
+123
+00:06:18,000 --> 00:06:21,000
+Here you can see that in the x axis you are able to see height weight.
+
+124
+00:06:21,000 --> 00:06:24,000
+And here you are able to see height okay.
+
+125
+00:06:24,000 --> 00:06:25,000
+Now this is perfect.
+
+126
+00:06:25,000 --> 00:06:30,000
+Now from this particular data point you can obviously see that as the weight is increasing right.
+
+127
+00:06:30,000 --> 00:06:31,000
+Your height is also increasing.
+
+128
+00:06:31,000 --> 00:06:34,000
+So this is a kind of linear relationship.
+
+129
+00:06:34,000 --> 00:06:34,000
+Right.
+
+130
+00:06:34,000 --> 00:06:40,000
+And if you really want to find out whether this relation whether this relationship is positive or negative,
+
+131
+00:06:40,000 --> 00:06:42,000
+you can also use correlation.
+
+132
+00:06:42,000 --> 00:06:42,000
+Right.
+
+133
+00:06:42,000 --> 00:06:47,000
+So what I will do I will just write over here of finding correlation.
+
+134
+00:06:47,000 --> 00:06:47,000
+Right.
+
+135
+00:06:47,000 --> 00:06:50,000
+So if I write df dot c o r r right.
+
+136
+00:06:50,000 --> 00:06:55,000
+This basically means it will show you the correlation between your x and y coordinates.
+
+137
+00:06:55,000 --> 00:06:56,000
+That is your weight and height.
+
+138
+00:06:56,000 --> 00:06:59,000
+Now here you can see within weight to weight right.
+
+139
+00:06:59,000 --> 00:07:01,000
+They will hardly be any variance right.
+
+140
+00:07:01,000 --> 00:07:02,000
+If you try to compare.
+
+141
+00:07:02,000 --> 00:07:03,000
+So this is 1.0.
+
+142
+00:07:03,000 --> 00:07:08,000
+But if you see with respect to the relationship between weight and height it is 0.93.
+
+143
+00:07:08,000 --> 00:07:11,000
+That basically means that it is highly positively correlated.
+
+144
+00:07:11,000 --> 00:07:16,000
+Because inside this correlation, if I go and press shift tab, the method that is used is something
+
+145
+00:07:16,000 --> 00:07:18,000
+called as Pearson correlation.
+
+146
+00:07:18,000 --> 00:07:19,000
+Okay Pearson correlation.
+
+147
+00:07:19,000 --> 00:07:25,000
+And this Pearson correlation basically finds out the relationship between your x and y coordinates.
+
+148
+00:07:25,000 --> 00:07:25,000
+Okay.
+
+149
+00:07:25,000 --> 00:07:27,000
+Now this is perfectly fine.
+
+150
+00:07:27,000 --> 00:07:32,000
+You can also use one library which is called as seaborn for visualization.
+
+151
+00:07:32,000 --> 00:07:37,000
+So let me just show you that first of all what I'll do I will import see.
+
+152
+00:07:38,000 --> 00:07:39,000
+But as SNS.
+
+153
+00:07:39,000 --> 00:07:40,000
+Right.
+
+154
+00:07:40,000 --> 00:07:44,000
+And here you can write SNS dot pair plot.
+
+155
+00:07:44,000 --> 00:07:49,000
+Okay, now this pair plot, what it will do is that in a diagrammatically way, it will try to show
+
+156
+00:07:49,000 --> 00:07:49,000
+you.
+
+157
+00:07:49,000 --> 00:07:52,000
+It will try to display this specific coordinates.
+
+158
+00:07:52,000 --> 00:07:52,000
+Okay.
+
+159
+00:07:52,000 --> 00:07:56,000
+So here I'm just going to write DF and just execute it.
+
+160
+00:07:56,000 --> 00:08:01,000
+So here you will be able to see the same correlation is basically displayed over here right.
+
+161
+00:08:01,000 --> 00:08:04,000
+And obviously height and weight is positively correlated.
+
+162
+00:08:04,000 --> 00:08:05,000
+It is in a linear correlation.
+
+163
+00:08:05,000 --> 00:08:07,000
+And this is also in a linear correlation.
+
+164
+00:08:07,000 --> 00:08:13,000
+Now suppose if you have something in linear correlation you get a strong feeling that yes linear regression
+
+165
+00:08:13,000 --> 00:08:15,000
+is going to work well.
+
+166
+00:08:15,000 --> 00:08:18,000
+Yes, there may be other problems with respect to the independent feature.
+
+167
+00:08:18,000 --> 00:08:21,000
+Like usually when we do multiple linear regression.
+
+168
+00:08:21,000 --> 00:08:21,000
+Right.
+
+169
+00:08:21,000 --> 00:08:25,000
+We also check this relationship between the independent feature.
+
+170
+00:08:25,000 --> 00:08:25,000
+Right.
+
+171
+00:08:25,000 --> 00:08:27,000
+But right now I just have one independent feature.
+
+172
+00:08:28,000 --> 00:08:32,000
+Uh, we will will get to know that how to check multicollinearity and all multicollinearity is a scenario
+
+173
+00:08:32,000 --> 00:08:37,000
+wherein if you have 2 to 3 independent feature and the correlation between those independent feature
+
+174
+00:08:37,000 --> 00:08:41,000
+are high, then we can neglect, uh, those features which are highly correlated.
+
+175
+00:08:41,000 --> 00:08:43,000
+Either of the feature we can basically take.
+
+176
+00:08:43,000 --> 00:08:44,000
+Okay.
+
+177
+00:08:44,000 --> 00:08:48,000
+So here uh, let's go ahead with this one right now because since in my independent feature I just have
+
+178
+00:08:48,000 --> 00:08:50,000
+one in the output feature I have one.
+
+179
+00:08:50,000 --> 00:08:52,000
+So this is perfectly fine.
+
+180
+00:08:52,000 --> 00:08:55,000
+And here you can see that okay, it is linearly correlated.
+
+181
+00:08:55,000 --> 00:09:00,000
+So you get a good feeling that simple linear regression will work well because at the end of the day
+
+182
+00:09:00,000 --> 00:09:01,000
+I have to create a best fit line through it.
+
+183
+00:09:01,000 --> 00:09:02,000
+Okay.
+
+184
+00:09:02,000 --> 00:09:09,000
+Now the first step that we probably start, uh, in simple linear regression here I am just going to
+
+185
+00:09:09,000 --> 00:09:14,000
+divide my, uh, features into independent and dependent feature.
+
+186
+00:09:14,000 --> 00:09:19,000
+Super important uh, whenever we basically starts right features.
+
+187
+00:09:19,000 --> 00:09:25,000
+Now if I probably go and go ahead and display DF dot head here, you know that how many features I have
+
+188
+00:09:25,000 --> 00:09:26,000
+now see this error has come.
+
+189
+00:09:26,000 --> 00:09:29,000
+So don't worry because I know what is the error I made.
+
+190
+00:09:29,000 --> 00:09:34,000
+So here you have something like weight and height okay now this weight is a independent feature and
+
+191
+00:09:34,000 --> 00:09:36,000
+height is your dependent feature.
+
+192
+00:09:36,000 --> 00:09:42,000
+So in order to create your independent feature I will just name it as X, just a naming convention.
+
+193
+00:09:42,000 --> 00:09:45,000
+It is a good practice that we should use this kind of naming conventions.
+
+194
+00:09:45,000 --> 00:09:46,000
+Okay.
+
+195
+00:09:46,000 --> 00:09:49,000
+So x is equal to df off.
+
+196
+00:09:50,000 --> 00:09:56,000
+Now suppose if I want all my weight feature in the x axis so I can first of all write like this, right?
+
+197
+00:09:56,000 --> 00:10:04,000
+If I probably write like this, right then the x that is basically getting created is a series, right?
+
+198
+00:10:04,000 --> 00:10:07,000
+So obviously I get my weight value over here, right?
+
+199
+00:10:07,000 --> 00:10:13,000
+But understand if I probably try to see the type of x here, you'll be able to see that it will be a
+
+200
+00:10:13,000 --> 00:10:16,000
+series, not a data frames right data frame series now.
+
+201
+00:10:16,000 --> 00:10:21,000
+But if I probably try to see type of DF, it basically shows me that it is data frame.
+
+202
+00:10:21,000 --> 00:10:24,000
+Now series basically means just a single record.
+
+203
+00:10:24,000 --> 00:10:32,000
+You have to take care of one important thing guys, whenever you probably try to create independent
+
+204
+00:10:32,000 --> 00:10:33,000
+feature, right.
+
+205
+00:10:33,000 --> 00:10:39,000
+And if I use one additional bracket then what will happen is that just see this, okay.
+
+206
+00:10:39,000 --> 00:10:41,000
+If I go and execute this like this.
+
+207
+00:10:41,000 --> 00:10:46,000
+And if I write type off X, now you know that we will try to get a data frame right.
+
+208
+00:10:46,000 --> 00:10:48,000
+And probably if I try to.
+
+209
+00:10:49,000 --> 00:10:52,000
+He's here, you'll be able to see that I'm getting a data frame with column name.
+
+210
+00:10:52,000 --> 00:11:00,000
+Always make sure that your independent feature right should be in the form of data frame or two dimensional
+
+211
+00:11:00,000 --> 00:11:00,000
+array.
+
+212
+00:11:00,000 --> 00:11:01,000
+Okay.
+
+213
+00:11:01,000 --> 00:11:02,000
+Independent.
+
+214
+00:11:02,000 --> 00:11:06,000
+Yeah I'm writing it over here because this will be super important when you're training your model.
+
+215
+00:11:06,000 --> 00:11:10,000
+So your independent feature should be data frame.
+
+216
+00:11:10,000 --> 00:11:13,000
+Or it can also be two dimensional array.
+
+217
+00:11:13,000 --> 00:11:16,000
+When I say two dimensional array what does this basically mean.
+
+218
+00:11:16,000 --> 00:11:19,000
+This basically means I can have something like this.
+
+219
+00:11:19,000 --> 00:11:19,000
+See.
+
+220
+00:11:20,000 --> 00:11:22,000
+Suppose if I write like this okay.
+
+221
+00:11:22,000 --> 00:11:25,000
+And now probably let's say I'm going to write NP dot array.
+
+222
+00:11:26,000 --> 00:11:27,000
+Okay.
+
+223
+00:11:27,000 --> 00:11:28,000
+And I'll probably write X.
+
+224
+00:11:28,000 --> 00:11:29,000
+Okay.
+
+225
+00:11:29,000 --> 00:11:33,000
+Now if I write like this here you can see that it is a two dimensional array.
+
+226
+00:11:33,000 --> 00:11:33,000
+Okay.
+
+227
+00:11:33,000 --> 00:11:35,000
+Two dimensional array.
+
+228
+00:11:35,000 --> 00:11:39,000
+And this basically indicates that, uh, how many rows I have I have 123.
+
+229
+00:11:39,000 --> 00:11:44,000
+Let's, let's just see how many rows I have for seeing how many rows I can basically go and execute
+
+230
+00:11:44,000 --> 00:11:45,000
+shape.
+
+231
+00:11:45,000 --> 00:11:51,000
+So if I write dot shape here, you can see that it basically has 23 rows and one column.
+
+232
+00:11:51,000 --> 00:11:51,000
+Okay.
+
+233
+00:11:51,000 --> 00:11:53,000
+But in in data frame what was happening.
+
+234
+00:11:53,000 --> 00:11:55,000
+Let's see in data frame what used to happen.
+
+235
+00:11:55,000 --> 00:12:00,000
+Suppose if I go and execute like this and I remove this one bracket okay.
+
+236
+00:12:00,000 --> 00:12:08,000
+And probably if I write NP dot array right I'm probably just go and see x and then write dot shape.
+
+237
+00:12:08,000 --> 00:12:11,000
+So here you'll be seeing that this will be a one dimensional array.
+
+238
+00:12:11,000 --> 00:12:14,000
+Here no information regarding the column is given.
+
+239
+00:12:14,000 --> 00:12:17,000
+But here importance should be given to the column right.
+
+240
+00:12:17,000 --> 00:12:22,000
+So always make sure that at the end of the day either it should be a data frame which has one column,
+
+241
+00:12:22,000 --> 00:12:23,000
+or it can be a two dimensional array.
+
+242
+00:12:23,000 --> 00:12:28,000
+Also with with uh number of rows and some specific columns.
+
+243
+00:12:28,000 --> 00:12:30,000
+Right now in multilinear regression what will happen.
+
+244
+00:12:30,000 --> 00:12:31,000
+This columns will increase okay.
+
+245
+00:12:31,000 --> 00:12:35,000
+Never keep in this particular format because what will happen I'll tell you okay.
+
+246
+00:12:35,000 --> 00:12:39,000
+Let me just say that I am just writing this as X underscore series.
+
+247
+00:12:39,000 --> 00:12:41,000
+I will try to train with this.
+
+248
+00:12:41,000 --> 00:12:43,000
+And also I'll try to train with that also.
+
+249
+00:12:43,000 --> 00:12:45,000
+And let's see where we'll get an error okay.
+
+250
+00:12:45,000 --> 00:12:48,000
+So over here now this is my x.
+
+251
+00:12:48,000 --> 00:12:50,000
+Uh obviously I've taken this as a two dimensional.
+
+252
+00:12:51,000 --> 00:12:56,000
+DataFrame, which has one column, and then if I probably go and write x dot head, you will be able
+
+253
+00:12:56,000 --> 00:12:58,000
+to see I will be getting this specific value.
+
+254
+00:12:58,000 --> 00:12:59,000
+Okay.
+
+255
+00:12:59,000 --> 00:13:00,000
+So this is my x.
+
+256
+00:13:00,000 --> 00:13:01,000
+Perfect.
+
+257
+00:13:01,000 --> 00:13:02,000
+Now till here we have executed.
+
+258
+00:13:02,000 --> 00:13:05,000
+And let's go ahead and execute this also.
+
+259
+00:13:05,000 --> 00:13:12,000
+Uh, and you know that uh, probably if I also see uh, okay DF of weight uh.
+
+260
+00:13:14,000 --> 00:13:15,000
+What happened?
+
+261
+00:13:15,000 --> 00:13:16,000
+Uh, NP dot array.
+
+262
+00:13:16,000 --> 00:13:18,000
+Oh, I have to check it in X underscore series.
+
+263
+00:13:18,000 --> 00:13:18,000
+Okay.
+
+264
+00:13:18,000 --> 00:13:20,000
+Now here you can see it is one dimension.
+
+265
+00:13:20,000 --> 00:13:21,000
+Perfect.
+
+266
+00:13:21,000 --> 00:13:22,000
+This is done.
+
+267
+00:13:22,000 --> 00:13:27,000
+Now the next thing is that after creating an independent feature I have to create dependent feature.
+
+268
+00:13:27,000 --> 00:13:32,000
+Now in the case of dependent feature I can have it as a series okay.
+
+269
+00:13:32,000 --> 00:13:35,000
+Because dependent feature will only be one one column values, right?
+
+270
+00:13:35,000 --> 00:13:39,000
+We don't have to worry much about that, but we do not have to make it two dimension.
+
+271
+00:13:39,000 --> 00:13:46,000
+Okay, one dimension is properly fine in this because we will have only one dependent feature in a specific
+
+272
+00:13:46,000 --> 00:13:48,000
+problem statement, and this is a regression problem statement.
+
+273
+00:13:48,000 --> 00:13:50,000
+Why do we say this as a regression problem statement?
+
+274
+00:13:50,000 --> 00:13:53,000
+Because here my output value is continuous okay.
+
+275
+00:13:53,000 --> 00:13:54,000
+Super important point.
+
+276
+00:13:54,000 --> 00:13:57,000
+Now here I'm going to basically write df of height.
+
+277
+00:13:57,000 --> 00:14:00,000
+Now this is my y and this is my x.
+
+278
+00:14:00,000 --> 00:14:01,000
+Let's go and execute.
+
+279
+00:14:01,000 --> 00:14:05,000
+Now if you want to see your y here is my output feature right with respect to this.
+
+280
+00:14:05,000 --> 00:14:10,000
+And always remember this needs to be in series or it can be in one dimension okay.
+
+281
+00:14:10,000 --> 00:14:12,000
+So here I'm going to write it down over here.
+
+282
+00:14:13,000 --> 00:14:15,000
+This is variable.
+
+283
+00:14:16,000 --> 00:14:21,000
+Can be in series form or 1D array.
+
+284
+00:14:21,000 --> 00:14:30,000
+Okay, 1D array basically means if I probably write NP dot array of y okay.
+
+285
+00:14:30,000 --> 00:14:31,000
+Dot shape.
+
+286
+00:14:31,000 --> 00:14:33,000
+Here you'll be able to see only one array.
+
+287
+00:14:33,000 --> 00:14:39,000
+So obviously 23 since you have 23 inputs you have 23 outputs right.
+
+288
+00:14:39,000 --> 00:14:40,000
+So this is super important.
+
+289
+00:14:40,000 --> 00:14:43,000
+So and this is very much important guys.
+
+290
+00:14:43,000 --> 00:14:45,000
+Otherwise at the last you will face some issues okay.
+
+291
+00:14:45,000 --> 00:14:48,000
+So here I've actually done my independent dependent feature.
+
+292
+00:14:48,000 --> 00:14:52,000
+The next step we specifically have to do something called as train test split.
+
+293
+00:14:52,000 --> 00:14:56,000
+And I have already explained why you need to do train test split.
+
+294
+00:14:56,000 --> 00:15:01,000
+This is for the overfitting underfitting condition the train data only will be using for training purpose,
+
+295
+00:15:01,000 --> 00:15:06,000
+and the test data will just be used for checking how the model is predicting for the new data point.
+
+296
+00:15:07,000 --> 00:15:11,000
+So for this we will be using a library from sklearn dot.
+
+297
+00:15:12,000 --> 00:15:12,000
+Production.
+
+298
+00:15:13,000 --> 00:15:15,000
+So I'm going to import.
+
+299
+00:15:17,000 --> 00:15:18,000
+Train test split.
+
+300
+00:15:18,000 --> 00:15:21,000
+And here I'm going to use X train or X test.
+
+301
+00:15:22,000 --> 00:15:24,000
+White rain.
+
+302
+00:15:24,000 --> 00:15:25,000
+Why test?
+
+303
+00:15:25,000 --> 00:15:28,000
+That basically means I'm creating a train data.
+
+304
+00:15:29,000 --> 00:15:32,000
+And with respect to that particular train date, I see train and test.
+
+305
+00:15:32,000 --> 00:15:38,000
+So training data will use the model for training that specific data for testing that model or for seeing
+
+306
+00:15:38,000 --> 00:15:41,000
+that how the model is performing for the new data will only use test data.
+
+307
+00:15:41,000 --> 00:15:44,000
+So that is the reason we are creating this four components.
+
+308
+00:15:44,000 --> 00:15:45,000
+Initially we just had two components.
+
+309
+00:15:45,000 --> 00:15:46,000
+One is x and y.
+
+310
+00:15:46,000 --> 00:15:50,000
+But obviously I need to create x train x test, y train y test.
+
+311
+00:15:50,000 --> 00:15:52,000
+With respect to the output of X train it will be present in Y train.
+
+312
+00:15:52,000 --> 00:15:53,000
+Okay.
+
+313
+00:15:53,000 --> 00:15:56,000
+So this four parameters will get called.
+
+314
+00:15:56,000 --> 00:15:58,000
+When we use this train test split.
+
+315
+00:15:58,000 --> 00:16:00,000
+And internally we'll give x comma y.
+
+316
+00:16:00,000 --> 00:16:05,000
+Let's say I'm giving my test size as 25% okay.
+
+317
+00:16:05,000 --> 00:16:10,000
+So in order to give test size is 25% I will write .25.
+
+318
+00:16:10,000 --> 00:16:13,000
+Now how do you think I've got to know all these things.
+
+319
+00:16:13,000 --> 00:16:15,000
+Just go and press shift tab okay.
+
+320
+00:16:15,000 --> 00:16:16,000
+So here.
+
+321
+00:16:17,000 --> 00:16:19,000
+This, then only you'll be able to see it.
+
+322
+00:16:19,000 --> 00:16:22,000
+Okay, so here you'll be able to see.
+
+323
+00:16:22,000 --> 00:16:24,000
+I have just imported this.
+
+324
+00:16:24,000 --> 00:16:28,000
+And now if I press shift tab here, you'll be able to see or.
+
+325
+00:16:28,000 --> 00:16:35,000
+The arrays are over here you can see test size I have given the arrays basically means x and y array
+
+326
+00:16:35,000 --> 00:16:36,000
+train size.
+
+327
+00:16:36,000 --> 00:16:39,000
+Also you can give and there is also something called as random state.
+
+328
+00:16:39,000 --> 00:16:41,000
+But before this let me make some cells.
+
+329
+00:16:42,000 --> 00:16:44,000
+Just a second I pressed F1.
+
+330
+00:16:44,000 --> 00:16:45,000
+That should not happen.
+
+331
+00:16:45,000 --> 00:16:47,000
+Now let me just go and make more cells.
+
+332
+00:16:47,000 --> 00:16:51,000
+So I'll just copy this entire thing and I'll put it over here.
+
+333
+00:16:51,000 --> 00:16:52,000
+Okay.
+
+334
+00:16:52,000 --> 00:16:53,000
+Perfect.
+
+335
+00:16:53,000 --> 00:16:56,000
+Now understand one thing over here guys.
+
+336
+00:16:56,000 --> 00:16:58,000
+There is something called as random state.
+
+337
+00:16:58,000 --> 00:17:06,000
+Now see, usually when we basically take this random state, let's say I'm going to take 42 the type
+
+338
+00:17:06,000 --> 00:17:07,000
+of train test split.
+
+339
+00:17:07,000 --> 00:17:11,000
+If you don't put this random state right for everybody, it will be a different kind of train test split.
+
+340
+00:17:11,000 --> 00:17:17,000
+We can randomly put pick up the records 75% of the records and put that in the training data set.
+
+341
+00:17:17,000 --> 00:17:22,000
+And we can put we can randomly pick up the 25 percentage of record and put in the test data set.
+
+342
+00:17:22,000 --> 00:17:22,000
+Right.
+
+343
+00:17:22,000 --> 00:17:24,000
+So that is what usually basically happens in this case.
+
+344
+00:17:24,000 --> 00:17:27,000
+So if you write a random state as 42.
+
+345
+00:17:27,000 --> 00:17:32,000
+So whatever way it is basically taking me like taking my data and putting in the training data set.
+
+346
+00:17:32,000 --> 00:17:35,000
+Similarly for you, also the training data set will get selected.
+
+347
+00:17:35,000 --> 00:17:36,000
+So once I execute it.
+
+348
+00:17:36,000 --> 00:17:43,000
+So here you can see now I will be able to see my X train and I will just print the shape also.
+
+349
+00:17:43,000 --> 00:17:51,000
+And obviously remember the shape should be two dimension okay two dimension okay x train dot shape.
+
+350
+00:17:51,000 --> 00:17:52,000
+Sorry I don't have to use this.
+
+351
+00:17:52,000 --> 00:17:56,000
+And since here you can see this is two dimension right?
+
+352
+00:17:56,000 --> 00:18:01,000
+That basically means this one is because of I have one feature and these are 17 rows right.
+
+353
+00:18:01,000 --> 00:18:03,000
+So 17 rows and one feature.
+
+354
+00:18:04,000 --> 00:18:06,000
+Similarly if you have five feature then this will become five features.
+
+355
+00:18:06,000 --> 00:18:07,000
+Okay.
+
+356
+00:18:07,000 --> 00:18:08,000
+Like that it will happen okay.
+
+357
+00:18:08,000 --> 00:18:11,000
+But at the end of the day you will be getting a two dimension.
+
+358
+00:18:11,000 --> 00:18:12,000
+Perfect.
+
+359
+00:18:12,000 --> 00:18:17,000
+Now let's go ahead and let's, uh, discuss what we have to do after this.
+
+360
+00:18:17,000 --> 00:18:17,000
+Okay.
+
+361
+00:18:18,000 --> 00:18:23,000
+Now we have to perform a very important step which is called as standardization.
+
+362
+00:18:24,000 --> 00:18:26,000
+Standardization why it is basically required.
+
+363
+00:18:26,000 --> 00:18:30,000
+Now just understand guys, I'm also going to write in front of you.
+
+364
+00:18:30,000 --> 00:18:34,000
+Let's say I have two features x and y.
+
+365
+00:18:34,000 --> 00:18:37,000
+Let's say x is calculated based on kilogram units.
+
+366
+00:18:37,000 --> 00:18:41,000
+Y is calculated based on some other units, let's say over here.
+
+367
+00:18:41,000 --> 00:18:46,000
+In this particular case, since this is height I'm going to use centimeter okay.
+
+368
+00:18:46,000 --> 00:18:48,000
+Now understand one thing.
+
+369
+00:18:48,000 --> 00:18:51,000
+Whatever values you get over here right.
+
+370
+00:18:51,000 --> 00:18:53,000
+These are of different units.
+
+371
+00:18:53,000 --> 00:18:58,000
+And you know that in linear regression when we use a scalar we use something called as gradient descent.
+
+372
+00:18:58,000 --> 00:19:03,000
+So obviously based on this unit if this value is higher to come to the global minima.
+
+373
+00:19:03,000 --> 00:19:03,000
+Right.
+
+374
+00:19:04,000 --> 00:19:07,000
+But it is going to take time, right?
+
+375
+00:19:07,000 --> 00:19:11,000
+Because I have a bigger value and all the maths equation that is getting applied, it will get applied
+
+376
+00:19:11,000 --> 00:19:13,000
+to a big value, right?
+
+377
+00:19:13,000 --> 00:19:15,000
+Which is again not a suitable solution.
+
+378
+00:19:15,000 --> 00:19:15,000
+Okay.
+
+379
+00:19:15,000 --> 00:19:20,000
+And obviously for the optimization problem will take long time to reach the global minimum.
+
+380
+00:19:21,000 --> 00:19:21,000
+Okay.
+
+381
+00:19:21,000 --> 00:19:27,000
+So what we do is that a very good approach is that we take up each feature, not the output feature.
+
+382
+00:19:27,000 --> 00:19:33,000
+We take up each independent feature and we apply a simple formula which is called as z score.
+
+383
+00:19:34,000 --> 00:19:41,000
+And this formula will basically be converting all your values with mean is equal to zero and standard
+
+384
+00:19:41,000 --> 00:19:42,000
+deviation equal to one.
+
+385
+00:19:43,000 --> 00:19:44,000
+Okay.
+
+386
+00:19:44,000 --> 00:19:50,000
+That basically means if I take up all these data points, I will write x of I minus mu divided by standard
+
+387
+00:19:50,000 --> 00:19:51,000
+deviation only.
+
+388
+00:19:51,000 --> 00:19:54,000
+This formula gets applied to all data points.
+
+389
+00:19:54,000 --> 00:20:00,000
+So at the end of the day what will happen is that my mean all these data points will get converted with
+
+390
+00:20:00,000 --> 00:20:03,000
+mean is equal to zero and standard deviation equal to one.
+
+391
+00:20:04,000 --> 00:20:05,000
+Super super important okay.
+
+392
+00:20:05,000 --> 00:20:08,000
+So please make sure that you remember this.
+
+393
+00:20:08,000 --> 00:20:13,000
+Uh, and this is a very good step with respect to standardization in the upcoming future, I will also
+
+394
+00:20:13,000 --> 00:20:17,000
+talk about which all algorithm you not apply feature.
+
+395
+00:20:17,000 --> 00:20:20,000
+Uh, you you need not apply standardization.
+
+396
+00:20:20,000 --> 00:20:20,000
+Okay.
+
+397
+00:20:20,000 --> 00:20:22,000
+That part also I will try to discuss.
+
+398
+00:20:22,000 --> 00:20:22,000
+Okay.
+
+399
+00:20:22,000 --> 00:20:28,000
+Now what I'm actually going to do, I'm rub this and let's, uh, apply standardization now for standardization
+
+400
+00:20:28,000 --> 00:20:31,000
+again we will be using an sklearn library.
+
+401
+00:20:31,000 --> 00:20:31,000
+See you guys.
+
+402
+00:20:31,000 --> 00:20:35,000
+Every library that we are going to use you will be able to get it in sklearn.
+
+403
+00:20:35,000 --> 00:20:36,000
+Okay.
+
+404
+00:20:36,000 --> 00:20:39,000
+So uh, if I probably show you one case, right.
+
+405
+00:20:39,000 --> 00:20:41,000
+Let's say I have used train test split.
+
+406
+00:20:41,000 --> 00:20:49,000
+So if you go and probably search for sklearn train test split here, you will be able to see that this
+
+407
+00:20:49,000 --> 00:20:51,000
+is the algorithm that is specifically used.
+
+408
+00:20:52,000 --> 00:20:56,000
+So here you can see all the parameters what parameter what it returns.
+
+409
+00:20:56,000 --> 00:20:59,000
+And you can also see some of the examples right.
+
+410
+00:20:59,000 --> 00:21:04,000
+So all the time suppose if you don't understand where this library exists all you can do is just search
+
+411
+00:21:04,000 --> 00:21:06,000
+the Google for that specific library.
+
+412
+00:21:06,000 --> 00:21:10,000
+So that is the reason I'm able to write from sklearn dot model selection, import train test split.
+
+413
+00:21:10,000 --> 00:21:15,000
+Similarly here you will be able to see sklearn standardization is there which we call it as standard
+
+414
+00:21:15,000 --> 00:21:16,000
+scalar.
+
+415
+00:21:16,000 --> 00:21:16,000
+Okay.
+
+416
+00:21:16,000 --> 00:21:22,000
+Now if I probably search this and if I probably see this here, you will be able to see that, uh,
+
+417
+00:21:22,000 --> 00:21:24,000
+you are getting all the values over here.
+
+418
+00:21:24,000 --> 00:21:24,000
+Right.
+
+419
+00:21:24,000 --> 00:21:25,000
+So perfect.
+
+420
+00:21:25,000 --> 00:21:29,000
+Uh, we are very much in sync and we are able to understand.
+
+421
+00:21:29,000 --> 00:21:33,000
+Okay, now the next thing that we are going to do over here is perform standardization.
+
+422
+00:21:33,000 --> 00:21:39,000
+So from standardization what is the what is the library from sklearn dot pre-processing okay.
+
+423
+00:21:39,000 --> 00:21:46,000
+So here I'm basically going to write from sklearn dot pre-processing okay.
+
+424
+00:21:46,000 --> 00:21:47,000
+Import.
+
+425
+00:21:49,000 --> 00:21:50,000
+Standard scalar.
+
+426
+00:21:50,000 --> 00:21:51,000
+Okay.
+
+427
+00:21:51,000 --> 00:21:54,000
+So once we do this let me just execute it.
+
+428
+00:21:54,000 --> 00:21:58,000
+And here now we are going to standardize my input feature not the output feature.
+
+429
+00:21:58,000 --> 00:22:03,000
+We do not have to standardize the output feature because our gradient descent gets applied into the
+
+430
+00:22:03,000 --> 00:22:04,000
+independent features.
+
+431
+00:22:04,000 --> 00:22:04,000
+Right.
+
+432
+00:22:04,000 --> 00:22:10,000
+So uh, what I'm going to do over here is that I'll just say I'll initialize standardize.
+
+433
+00:22:10,000 --> 00:22:13,000
+So let's say I'm using standard scalar.
+
+434
+00:22:13,000 --> 00:22:17,000
+So this will initialize with that formula that I have written z is equal to x of I minus mu divided
+
+435
+00:22:17,000 --> 00:22:19,000
+by standard deviation okay.
+
+436
+00:22:19,000 --> 00:22:26,000
+Then after this it is just going to write scalar dot fit underscore transform.
+
+437
+00:22:27,000 --> 00:22:30,000
+So let me give this formula again.
+
+438
+00:22:30,000 --> 00:22:32,000
+Scalar dot fit.
+
+439
+00:22:32,000 --> 00:22:34,000
+Underscore transform.
+
+440
+00:22:35,000 --> 00:22:37,000
+And here I'm just going to give my extreme.
+
+441
+00:22:37,000 --> 00:22:38,000
+Okay.
+
+442
+00:22:39,000 --> 00:22:44,000
+Now what will happen for all my extreme data, this transformation will get applied now.
+
+443
+00:22:44,000 --> 00:22:48,000
+Here you can see all the data points over here mean will be zero and standard deviation will go to one.
+
+444
+00:22:48,000 --> 00:22:52,000
+Then that basically means all the data points will be transformed in this scale.
+
+445
+00:22:52,000 --> 00:22:54,000
+And this I will assign it to extreme.
+
+446
+00:22:54,000 --> 00:22:57,000
+Now the same thing I need to do for test data also.
+
+447
+00:22:57,000 --> 00:22:58,000
+Right.
+
+448
+00:22:58,000 --> 00:23:03,000
+But always remember in test data we do not apply fit underscore transform.
+
+449
+00:23:03,000 --> 00:23:08,000
+See the difference between fit underscore transform and transform is that initially whatever data that
+
+450
+00:23:08,000 --> 00:23:16,000
+I have, let's say whatever data I have in train, I'm going to use the same mean.
+
+451
+00:23:16,000 --> 00:23:20,000
+Let's say the formula is like this x of I minus mu divided by standard deviation.
+
+452
+00:23:20,000 --> 00:23:25,000
+I'm going to use this main mean and standard deviation only of this training data set.
+
+453
+00:23:25,000 --> 00:23:31,000
+And I'll apply the same formula in the test data set right in the test data set.
+
+454
+00:23:31,000 --> 00:23:37,000
+So for this particular case what I do in training I say fit underscore transform.
+
+455
+00:23:37,000 --> 00:23:40,000
+And in the test I just say transform.
+
+456
+00:23:40,000 --> 00:23:44,000
+When I say transform, that basically means I'm going to use the training data set mean and standard
+
+457
+00:23:44,000 --> 00:23:47,000
+deviation and use it over here okay.
+
+458
+00:23:47,000 --> 00:23:51,000
+And apply the same formula like x of y minus mu divided by standard deviation.
+
+459
+00:23:51,000 --> 00:23:56,000
+For all these data points I'll be using this mean and standard deviation only if I use transform.
+
+460
+00:23:56,000 --> 00:24:00,000
+If I use fit transform then again mean or standard deviation will get calculated for this data.
+
+461
+00:24:00,000 --> 00:24:01,000
+I don't want that.
+
+462
+00:24:01,000 --> 00:24:02,000
+And why do we do this?
+
+463
+00:24:02,000 --> 00:24:06,000
+Because there is a important concept which is called as data leakage.
+
+464
+00:24:06,000 --> 00:24:11,000
+I don't want my training data to know any info about test data.
+
+465
+00:24:11,000 --> 00:24:12,000
+Okay?
+
+466
+00:24:12,000 --> 00:24:14,000
+I don't want that thing to happen.
+
+467
+00:24:14,000 --> 00:24:16,000
+You know my my model that is created.
+
+468
+00:24:16,000 --> 00:24:18,000
+This should be the truth value okay?
+
+469
+00:24:18,000 --> 00:24:21,000
+This should be the information that should only be known.
+
+470
+00:24:21,000 --> 00:24:21,000
+Right?
+
+471
+00:24:21,000 --> 00:24:25,000
+And when my model sees this, it should always see this as a new data.
+
+472
+00:24:25,000 --> 00:24:29,000
+So that then only we'll be able to understand whether our model is performing well or not.
+
+473
+00:24:29,000 --> 00:24:29,000
+Okay.
+
+474
+00:24:29,000 --> 00:24:33,000
+Super important data leakage fit underscore transform and transform.
+
+475
+00:24:33,000 --> 00:24:36,000
+So this is a very important interview question okay.
+
+476
+00:24:36,000 --> 00:24:38,000
+Why do we use fit underscore transform.
+
+477
+00:24:38,000 --> 00:24:40,000
+And this we will also be doing in PCA.
+
+478
+00:24:40,000 --> 00:24:43,000
+That is principal component analysis okay.
+
+479
+00:24:43,000 --> 00:24:45,000
+Now let's go ahead and let's continue.
+
+480
+00:24:46,000 --> 00:24:52,000
+So here what I'm actually going to do here for the test data I'm writing scikit scaler dot transform.
+
+481
+00:24:53,000 --> 00:24:54,000
+Okay.
+
+482
+00:24:54,000 --> 00:24:56,000
+Scalar dot transform.
+
+483
+00:24:57,000 --> 00:24:58,000
+Okay.
+
+484
+00:24:58,000 --> 00:25:01,000
+And then I will basically write this on my x test data.
+
+485
+00:25:01,000 --> 00:25:03,000
+Let's see whether we'll get any error.
+
+486
+00:25:03,000 --> 00:25:05,000
+So here again this is perfectly done.
+
+487
+00:25:05,000 --> 00:25:08,000
+Now if you probably go and see your X test you are going to get this.
+
+488
+00:25:08,000 --> 00:25:11,000
+So this is my test data and this is how it has got transformed.
+
+489
+00:25:11,000 --> 00:25:12,000
+This is perfect.
+
+490
+00:25:12,000 --> 00:25:13,000
+Till here.
+
+491
+00:25:13,000 --> 00:25:18,000
+Now the next step that we are probably going to do is that apply machine learning algorithm.
+
+492
+00:25:18,000 --> 00:25:19,000
+That is linear regression.
+
+493
+00:25:19,000 --> 00:25:23,000
+Apply linear regression okay.
+
+494
+00:25:23,000 --> 00:25:29,000
+And this is super important I will again be using this this particular scalar value okay.
+
+495
+00:25:29,000 --> 00:25:32,000
+This this will be again used for the new data.
+
+496
+00:25:32,000 --> 00:25:36,000
+Also any specific new data that has come will again transform them okay.
+
+497
+00:25:36,000 --> 00:25:38,000
+Now I will apply simple linear regression.
+
+498
+00:25:38,000 --> 00:25:40,000
+Now in order to apply will again.
+
+499
+00:25:41,000 --> 00:25:42,000
+Killer.
+
+500
+00:25:42,000 --> 00:25:46,000
+And in this killer, I will search for simple linear regression.
+
+501
+00:25:46,000 --> 00:25:50,000
+So here you'll be able to see something called as linear regression.
+
+502
+00:25:50,000 --> 00:25:52,000
+So this is the model that we are going to apply.
+
+503
+00:25:52,000 --> 00:26:00,000
+So let's go ahead and let's write form sklearn dot linear model import.
+
+504
+00:26:01,000 --> 00:26:03,000
+Linear regression.
+
+505
+00:26:03,000 --> 00:26:03,000
+Okay.
+
+506
+00:26:03,000 --> 00:26:10,000
+Now here you'll be able to see the first thing that I will do again initialize the object whenever we
+
+507
+00:26:10,000 --> 00:26:12,000
+are using any any libraries from sklearn.
+
+508
+00:26:12,000 --> 00:26:14,000
+First of all we need to initialize that object okay.
+
+509
+00:26:14,000 --> 00:26:17,000
+So here I'm going to initialize linear regression.
+
+510
+00:26:17,000 --> 00:26:20,000
+By default the parameters what all things are there.
+
+511
+00:26:20,000 --> 00:26:25,000
+So there is a first parameter which is called as fit underscore intercept.
+
+512
+00:26:25,000 --> 00:26:27,000
+Now this fit underscore intercept is nothing.
+
+513
+00:26:27,000 --> 00:26:31,000
+But it will say that whether to calculate the intercept for this model or not.
+
+514
+00:26:31,000 --> 00:26:32,000
+Obviously I want to calculate this.
+
+515
+00:26:32,000 --> 00:26:35,000
+So by default whatever true it is I'm going to keep it as true.
+
+516
+00:26:35,000 --> 00:26:37,000
+Now this normalize function is there.
+
+517
+00:26:37,000 --> 00:26:42,000
+This parameter is ignored when fit underscore intercept uh intercept is set to false.
+
+518
+00:26:42,000 --> 00:26:45,000
+If true the regressor s will be normalized.
+
+519
+00:26:45,000 --> 00:26:48,000
+And this process we have already done this right.
+
+520
+00:26:48,000 --> 00:26:51,000
+We have normalized or we have standardize this by using standard scaler.
+
+521
+00:26:51,000 --> 00:26:52,000
+We have already done that.
+
+522
+00:26:52,000 --> 00:26:54,000
+So whatever will be the default value will.
+
+523
+00:26:55,000 --> 00:26:59,000
+If you are not that done that step normally you could have kept this as true.
+
+524
+00:26:59,000 --> 00:27:02,000
+Okay then you have an underscore jobs.
+
+525
+00:27:02,000 --> 00:27:08,000
+This n underscore jobs is a very important parameter because if you set this as minus one it is going
+
+526
+00:27:08,000 --> 00:27:13,000
+to use all the processors that are there in your system with the with the help of them, it will try
+
+527
+00:27:13,000 --> 00:27:15,000
+to converge and it will try to do the training.
+
+528
+00:27:15,000 --> 00:27:15,000
+Okay.
+
+529
+00:27:16,000 --> 00:27:21,000
+And uh, positive basically says that when set to true forces the coefficient to be positive.
+
+530
+00:27:21,000 --> 00:27:26,000
+So I don't want this specific thing to happen because some of my coefficients can be negative.
+
+531
+00:27:26,000 --> 00:27:31,000
+Then in return, what all things you'll be getting if you apply this algorithm here, you'll be getting
+
+532
+00:27:31,000 --> 00:27:38,000
+coefficients rank rank of matrix singular singular value of x uh, intercept.
+
+533
+00:27:38,000 --> 00:27:42,000
+But out of all these things, right, the most important thing is coefficient and intercept.
+
+534
+00:27:42,000 --> 00:27:48,000
+And we'll try to see that, uh, how many, uh how many, what is the coefficient intercept and what
+
+535
+00:27:48,000 --> 00:27:50,000
+is the relationship with respect to the final output?
+
+536
+00:27:50,000 --> 00:27:54,000
+We'll see that there is also a feature that will get returned that is called as feature underscore names.
+
+537
+00:27:54,000 --> 00:27:59,000
+Underscore in name of feature seen during fit that also it will show we'll try to see this okay.
+
+538
+00:28:00,000 --> 00:28:02,000
+So here I have applied linear regression.
+
+539
+00:28:02,000 --> 00:28:05,000
+Let me just go and execute with all the default parameters.
+
+540
+00:28:05,000 --> 00:28:07,000
+And I'll say regression dot fit.
+
+541
+00:28:07,000 --> 00:28:12,000
+Now I want to fit this regression model to our training data.
+
+542
+00:28:12,000 --> 00:28:12,000
+Right.
+
+543
+00:28:12,000 --> 00:28:18,000
+So all we will do is that we will go ahead and assign this and we'll assign it to X underscore train.
+
+544
+00:28:19,000 --> 00:28:25,000
+Now understand guys, let's say with before giving this X underscore train, let's say I created one
+
+545
+00:28:25,000 --> 00:28:26,000
+more variable right.
+
+546
+00:28:26,000 --> 00:28:30,000
+And that specific variable was called as x underscore series.
+
+547
+00:28:30,000 --> 00:28:31,000
+Right.
+
+548
+00:28:31,000 --> 00:28:33,000
+And you know that this is one dimension.
+
+549
+00:28:33,000 --> 00:28:35,000
+Now instead of x underscore train if I give this what will happen.
+
+550
+00:28:35,000 --> 00:28:36,000
+See.
+
+551
+00:28:36,000 --> 00:28:39,000
+Let's say if I'm giving this and I'm giving.
+
+552
+00:28:39,000 --> 00:28:39,000
+Why?
+
+553
+00:28:39,000 --> 00:28:40,000
+Because this had all the data.
+
+554
+00:28:40,000 --> 00:28:41,000
+Now see what will happen.
+
+555
+00:28:41,000 --> 00:28:42,000
+It will give us an error.
+
+556
+00:28:42,000 --> 00:28:43,000
+Why?
+
+557
+00:28:43,000 --> 00:28:47,000
+Because it is saying that accept a 2D array.
+
+558
+00:28:47,000 --> 00:28:48,000
+Right.
+
+559
+00:28:48,000 --> 00:28:49,000
+Got one d array instead.
+
+560
+00:28:49,000 --> 00:28:49,000
+Right.
+
+561
+00:28:49,000 --> 00:28:51,000
+And this was a 1D array right.
+
+562
+00:28:51,000 --> 00:28:55,000
+So always remember any algorithm that you'll be seeing in the fit.
+
+563
+00:28:55,000 --> 00:29:00,000
+And whatever training data I am giving it should always have a 2D array in the output.
+
+564
+00:29:00,000 --> 00:29:03,000
+If you have 1D array that is fine, not a problem.
+
+565
+00:29:03,000 --> 00:29:05,000
+But here you need to give it as a 2D array.
+
+566
+00:29:05,000 --> 00:29:09,000
+Okay, so here what I'm going to give now x train comma y train.
+
+567
+00:29:10,000 --> 00:29:12,000
+Now we will go and do the fit.
+
+568
+00:29:12,000 --> 00:29:13,000
+Now once we go and do the fit.
+
+569
+00:29:13,000 --> 00:29:16,000
+Now let's see over here if I press shift tab.
+
+570
+00:29:17,000 --> 00:29:17,000
+Sorry.
+
+571
+00:29:17,000 --> 00:29:18,000
+Over here.
+
+572
+00:29:18,000 --> 00:29:23,000
+If I press shift tab here, you'll be able to see one parameter, which is called as an underscore jobs.
+
+573
+00:29:23,000 --> 00:29:25,000
+Let's say it is none right now.
+
+574
+00:29:25,000 --> 00:29:25,000
+Right.
+
+575
+00:29:25,000 --> 00:29:27,000
+I'm just going to keep it as minus one.
+
+576
+00:29:27,000 --> 00:29:28,000
+So what it will do.
+
+577
+00:29:28,000 --> 00:29:30,000
+How many processors are there in my.
+
+578
+00:29:30,000 --> 00:29:32,000
+So how many processors are there.
+
+579
+00:29:32,000 --> 00:29:34,000
+It will try to run it on of them.
+
+580
+00:29:34,000 --> 00:29:37,000
+So once I execute here you can see that n underscore jobs is equal to minus one.
+
+581
+00:29:37,000 --> 00:29:38,000
+Yes.
+
+582
+00:29:38,000 --> 00:29:42,000
+You cannot see that because it is happening within the system right now.
+
+583
+00:29:42,000 --> 00:29:46,000
+If I probably go and see my regression now it is basically showing linear regression.
+
+584
+00:29:46,000 --> 00:29:53,000
+Now all I have to do is that in order to predict or in order to predict my test data, how do I do it?
+
+585
+00:29:53,000 --> 00:29:56,000
+So there will be a function which is called as predict.
+
+586
+00:29:56,000 --> 00:30:01,000
+But before this I already told you that how many different types of parameter it is running coefficient.
+
+587
+00:30:01,000 --> 00:30:05,000
+Coefficient basically means slope, uh, intercept and underscore features.
+
+588
+00:30:05,000 --> 00:30:07,000
+Rank and singular will not focus much onto it.
+
+589
+00:30:07,000 --> 00:30:10,000
+So let's go ahead and write to write regression dot.
+
+590
+00:30:11,000 --> 00:30:13,000
+Here I will say coefficient.
+
+591
+00:30:13,000 --> 00:30:17,000
+Now if I go and execute this here I'm going to get the coefficient.
+
+592
+00:30:17,000 --> 00:30:20,000
+Now this coefficient is the slope.
+
+593
+00:30:20,000 --> 00:30:21,000
+And why only one.
+
+594
+00:30:21,000 --> 00:30:23,000
+Because I just have one independent feature.
+
+595
+00:30:23,000 --> 00:30:28,000
+Now if you remember the entire equation if I have one independent feature.
+
+596
+00:30:28,000 --> 00:30:34,000
+So my equation will become y is equal to or y hat is equal to beta zero plus beta one into x one.
+
+597
+00:30:34,000 --> 00:30:35,000
+Right.
+
+598
+00:30:35,000 --> 00:30:39,000
+This beta one is nothing but this specific value okay.
+
+599
+00:30:39,000 --> 00:30:43,000
+And now I can actually also get this value because I have already calculated the intercept.
+
+600
+00:30:43,000 --> 00:30:44,000
+And these are my data points.
+
+601
+00:30:44,000 --> 00:30:48,000
+In this particular case this data points are nothing but weight right.
+
+602
+00:30:48,000 --> 00:30:50,000
+So this data points are weight this.
+
+603
+00:30:50,000 --> 00:30:56,000
+We have calculated beta one intercept we will be able to get when we are writing a regression dot intercept
+
+604
+00:30:56,000 --> 00:30:57,000
+underscore okay.
+
+605
+00:30:57,000 --> 00:31:02,000
+So here let me remove this quickly and let me again show you it to you.
+
+606
+00:31:02,000 --> 00:31:03,000
+The reason why I'm using this.
+
+607
+00:31:03,000 --> 00:31:06,000
+So that I write anything in front of you so you'll be able to understand okay.
+
+608
+00:31:06,000 --> 00:31:09,000
+So here now this is my coefficient.
+
+609
+00:31:09,000 --> 00:31:11,000
+So let me print my coefficient.
+
+610
+00:31:12,000 --> 00:31:14,000
+So here I'm just going to say.
+
+611
+00:31:15,000 --> 00:31:22,000
+Coefficients or slope is nothing but is this specific value?
+
+612
+00:31:22,000 --> 00:31:23,000
+Comma.
+
+613
+00:31:23,000 --> 00:31:24,000
+Regression coefficient.
+
+614
+00:31:24,000 --> 00:31:27,000
+Okay, so here I have just printed it okay.
+
+615
+00:31:27,000 --> 00:31:29,000
+Similarly I can also print intercept.
+
+616
+00:31:29,000 --> 00:31:32,000
+So I'm just going to copy this and write print over here.
+
+617
+00:31:33,000 --> 00:31:34,000
+Intercept.
+
+618
+00:31:35,000 --> 00:31:36,000
+And I'll talk about this.
+
+619
+00:31:36,000 --> 00:31:37,000
+What is the meaning of this?
+
+620
+00:31:37,000 --> 00:31:39,000
+Also intercept is equal to.
+
+621
+00:31:39,000 --> 00:31:42,000
+So this will nothing be I will just write intercept underscore.
+
+622
+00:31:42,000 --> 00:31:46,000
+So this is my intercept and this is my slope.
+
+623
+00:31:46,000 --> 00:31:47,000
+Now what does this be.
+
+624
+00:31:48,000 --> 00:31:49,000
+Uh, with respect to this.
+
+625
+00:31:49,000 --> 00:31:50,000
+Okay.
+
+626
+00:31:50,000 --> 00:31:52,000
+Now, super, super important.
+
+627
+00:31:52,000 --> 00:31:56,000
+That basically means one unit movement in the weight value.
+
+628
+00:31:56,000 --> 00:31:59,000
+Let's say one unit movement in the weight value.
+
+629
+00:31:59,000 --> 00:32:03,000
+That leads to 17.29 unit movements in the height value.
+
+630
+00:32:03,000 --> 00:32:05,000
+That is what it basically says this coefficient.
+
+631
+00:32:05,000 --> 00:32:09,000
+Again understand guys one unit movement okay.
+
+632
+00:32:09,000 --> 00:32:11,000
+Let me just draw it again in front of you.
+
+633
+00:32:11,000 --> 00:32:13,000
+Suppose this is my x and y.
+
+634
+00:32:13,000 --> 00:32:16,000
+This is my weight and this is my height right.
+
+635
+00:32:16,000 --> 00:32:17,000
+This is my height.
+
+636
+00:32:17,000 --> 00:32:26,000
+It basically says that one unit movement with respect to the y axis it leads to 17.29 unit movement.
+
+637
+00:32:26,000 --> 00:32:31,000
+So from here to here basically this is 17.29 unit movement okay.
+
+638
+00:32:31,000 --> 00:32:32,000
+With respect to the y axis.
+
+639
+00:32:32,000 --> 00:32:34,000
+So this is what this probably will look like.
+
+640
+00:32:34,000 --> 00:32:35,000
+My slope okay.
+
+641
+00:32:35,000 --> 00:32:37,000
+So this is what we are doing.
+
+642
+00:32:37,000 --> 00:32:39,000
+And the next point is that what is this.
+
+643
+00:32:39,000 --> 00:32:47,000
+156 156 says that when your weight value is zero, when at what point your line is meeting in the y
+
+644
+00:32:47,000 --> 00:32:47,000
+axis.
+
+645
+00:32:47,000 --> 00:32:50,000
+So this particular point is nothing but 156 .47.
+
+646
+00:32:50,000 --> 00:32:53,000
+So I hope you have got an idea about it okay.
+
+647
+00:32:53,000 --> 00:32:57,000
+The importance of coefficient and slope okay.
+
+648
+00:32:57,000 --> 00:33:01,000
+And uh, let me do one thing apart from this.
+
+649
+00:33:01,000 --> 00:33:04,000
+Uh, now you have got your coefficient and intercept.
+
+650
+00:33:04,000 --> 00:33:06,000
+Now you may be thinking, Krish.
+
+651
+00:33:06,000 --> 00:33:07,000
+Okay, fine.
+
+652
+00:33:07,000 --> 00:33:08,000
+You have created this.
+
+653
+00:33:08,000 --> 00:33:10,000
+Can we see some kind of line?
+
+654
+00:33:10,000 --> 00:33:16,000
+So suppose if this are my data points, can we see some kind of line which I can say it as a best fit.
+
+655
+00:33:17,000 --> 00:33:19,000
+The answer is yes and I'll show you that.
+
+656
+00:33:19,000 --> 00:33:22,000
+So let's go ahead and plot this particular points right.
+
+657
+00:33:22,000 --> 00:33:31,000
+So here I'm going to plot the training with respect to training data I'm going to plot.
+
+658
+00:33:32,000 --> 00:33:33,000
+Plot.
+
+659
+00:33:34,000 --> 00:33:35,000
+Best fit line.
+
+660
+00:33:36,000 --> 00:33:36,000
+Okay.
+
+661
+00:33:37,000 --> 00:33:38,000
+So here let's go ahead and plot it.
+
+662
+00:33:38,000 --> 00:33:41,000
+So first of all I will say PLT dot scatter.
+
+663
+00:33:42,000 --> 00:33:46,000
+And here I'm going to scatter my x train and y train data.
+
+664
+00:33:47,000 --> 00:33:47,000
+Okay.
+
+665
+00:33:47,000 --> 00:33:49,000
+So what will happen if I plot this here.
+
+666
+00:33:49,000 --> 00:33:53,000
+You'll be able to see this kind of plot okay let me make some more fields.
+
+667
+00:33:54,000 --> 00:33:58,000
+Okay, so here you can definitely see some plotting happen right on top of it.
+
+668
+00:33:58,000 --> 00:34:01,000
+Now you want to see how our best fit line is created.
+
+669
+00:34:01,000 --> 00:34:02,000
+Then what do I do?
+
+670
+00:34:02,000 --> 00:34:05,000
+I will go and write plt dot yellow t.
+
+671
+00:34:05,000 --> 00:34:05,000
+Plot.
+
+672
+00:34:05,000 --> 00:34:06,000
+This plot is also used.
+
+673
+00:34:06,000 --> 00:34:08,000
+And here I will be taking x train.
+
+674
+00:34:08,000 --> 00:34:14,000
+And we know that how to find out our predicted value right now in order to find out the predicted value,
+
+675
+00:34:14,000 --> 00:34:17,000
+all I will be doing is that I'll take this model.
+
+676
+00:34:17,000 --> 00:34:19,000
+Okay, this model is regression.
+
+677
+00:34:19,000 --> 00:34:24,000
+So here I'll write regression dot predict okay.
+
+678
+00:34:24,000 --> 00:34:27,000
+And here I'm specifically giving what value over here.
+
+679
+00:34:27,000 --> 00:34:29,000
+See if I write regression dot predict.
+
+680
+00:34:29,000 --> 00:34:32,000
+Here I'm going to predict for x train.
+
+681
+00:34:32,000 --> 00:34:36,000
+So this will basically give my predicted value along with the straight line.
+
+682
+00:34:36,000 --> 00:34:42,000
+Now if I go ahead and execute this now see this is the best fit line that has got created in this specific
+
+683
+00:34:42,000 --> 00:34:43,000
+data set.
+
+684
+00:34:43,000 --> 00:34:43,000
+Right.
+
+685
+00:34:43,000 --> 00:34:49,000
+And this best fit line will have an coefficient of 17.29 and intercept of 156.
+
+686
+00:34:49,000 --> 00:34:57,000
+Because see if I probably, um, if I probably try to, uh, you know, um, make sure that or extend
+
+687
+00:34:57,000 --> 00:35:01,000
+this when my value is zero, then you are actually going to get an intercept of 156.
+
+688
+00:35:01,000 --> 00:35:02,000
+Okay.
+
+689
+00:35:02,000 --> 00:35:04,000
+So this is what it basically says with respect to this.
+
+690
+00:35:04,000 --> 00:35:05,000
+Okay.
+
+691
+00:35:05,000 --> 00:35:08,000
+So now here you can see I've got my best fit line.
+
+692
+00:35:08,000 --> 00:35:11,000
+And with respect to this particular best fit line we are able to see that.
+
+693
+00:35:11,000 --> 00:35:11,000
+Okay.
+
+694
+00:35:11,000 --> 00:35:15,000
+Uh, the the error also looks very less right here.
+
+695
+00:35:16,000 --> 00:35:18,000
+Yeah, you can definitely see the error is also very very less.
+
+696
+00:35:18,000 --> 00:35:21,000
+Now let's go ahead and let's go to the next step.
+
+697
+00:35:21,000 --> 00:35:26,000
+Now we need to do the prediction for the test data now in order to do the prediction for the test data.
+
+698
+00:35:27,000 --> 00:35:28,000
+Prediction.
+
+699
+00:35:29,000 --> 00:35:30,000
+For test data.
+
+700
+00:35:30,000 --> 00:35:32,000
+How do I do for the prediction for test data?
+
+701
+00:35:32,000 --> 00:35:39,000
+So here you will be able to see I will be using plot dot scatter or no need to use plot dot scatter
+
+702
+00:35:39,000 --> 00:35:40,000
+also.
+
+703
+00:35:40,000 --> 00:35:46,000
+So my model is something called as regression dot predict on my x test.
+
+704
+00:35:46,000 --> 00:35:49,000
+Now here when I do the prediction this is my predicted value.
+
+705
+00:35:49,000 --> 00:35:55,000
+So this will basically become my y underscore bread okay so let me just execute it.
+
+706
+00:35:55,000 --> 00:35:56,000
+Perfect.
+
+707
+00:35:56,000 --> 00:36:04,000
+Now in order to see how the result is you know how the result is, we will try to uh now check with
+
+708
+00:36:04,000 --> 00:36:06,000
+some of the performance metrics.
+
+709
+00:36:06,000 --> 00:36:10,000
+But before that, if whenever I do prediction for test data.
+
+710
+00:36:10,000 --> 00:36:12,000
+Right I will just go and copy this thing.
+
+711
+00:36:12,000 --> 00:36:13,000
+Okay.
+
+712
+00:36:13,000 --> 00:36:14,000
+Just let's see.
+
+713
+00:36:14,000 --> 00:36:16,000
+Uh, I hope everybody will understand it.
+
+714
+00:36:16,000 --> 00:36:19,000
+Let's say I'm creating a markdown over here.
+
+715
+00:36:19,000 --> 00:36:25,000
+Here you can see the predicted height output will be intercept plus coefficient multiplied by weights.
+
+716
+00:36:25,000 --> 00:36:25,000
+Right.
+
+717
+00:36:25,000 --> 00:36:27,000
+So right now what is my intercept.
+
+718
+00:36:27,000 --> 00:36:30,000
+My intercept is nothing but 156 okay.
+
+719
+00:36:30,000 --> 00:36:32,000
+Let's say this is my value okay.
+
+720
+00:36:32,000 --> 00:36:34,000
+So I'm just going to copy it over here.
+
+721
+00:36:35,000 --> 00:36:38,000
+And my coefficient is nothing but 17.29.
+
+722
+00:36:38,000 --> 00:36:42,000
+So I'm just going to copy this and paste it over here.
+
+723
+00:36:42,000 --> 00:36:43,000
+Okay.
+
+724
+00:36:43,000 --> 00:36:47,000
+So this is what is basically happening in order to find out all my y pride.
+
+725
+00:36:47,000 --> 00:36:48,000
+Okay.
+
+726
+00:36:48,000 --> 00:36:50,000
+So here I'm just going to execute it.
+
+727
+00:36:50,000 --> 00:36:51,000
+So that will give you an idea.
+
+728
+00:36:51,000 --> 00:36:51,000
+Okay.
+
+729
+00:36:51,000 --> 00:36:55,000
+So I hope everybody is able to understand this already.
+
+730
+00:36:55,000 --> 00:36:58,000
+This understand data is already transformed also okay.
+
+731
+00:36:58,000 --> 00:36:59,000
+If you don't know.
+
+732
+00:36:59,000 --> 00:37:03,000
+Now let's go ahead and do some more things in this.
+
+733
+00:37:03,000 --> 00:37:04,000
+Fine.
+
+734
+00:37:04,000 --> 00:37:05,000
+We have done the prediction.
+
+735
+00:37:05,000 --> 00:37:10,000
+Now we'll focus more on the performance now which all performance metrics we have already discussed
+
+736
+00:37:10,000 --> 00:37:11,000
+that we are going to see.
+
+737
+00:37:11,000 --> 00:37:15,000
+So in this I'm just going to write the performance metrics that I have actually discussed.
+
+738
+00:37:15,000 --> 00:37:17,000
+I'll write from sklearn.
+
+739
+00:37:18,000 --> 00:37:20,000
+Dot matrix.
+
+740
+00:37:20,000 --> 00:37:22,000
+I'm going to import.
+
+741
+00:37:23,000 --> 00:37:28,000
+Uh, the library that I'm going to import is something called as mean squared error.
+
+742
+00:37:29,000 --> 00:37:31,000
+So here you have mean absolute error.
+
+743
+00:37:31,000 --> 00:37:35,000
+Mean mean squared error okay.
+
+744
+00:37:35,000 --> 00:37:39,000
+And there are also many, many other performance metrics which can also use right.
+
+745
+00:37:39,000 --> 00:37:43,000
+For right now I'll just use this because we have learned about this okay.
+
+746
+00:37:43,000 --> 00:37:48,000
+And then what I'll do I will basically calculate my MSE mean squared error.
+
+747
+00:37:48,000 --> 00:37:50,000
+So here I'm going to write mean squared error.
+
+748
+00:37:52,000 --> 00:37:56,000
+And here I'm going to give my why underscore test comma y underscore pred.
+
+749
+00:37:56,000 --> 00:37:58,000
+So this will basically give my MSE.
+
+750
+00:37:58,000 --> 00:38:02,000
+Similarly m a e is nothing but mean absolute error.
+
+751
+00:38:02,000 --> 00:38:06,000
+And this will basically give my y underscore test comma y underscore pred.
+
+752
+00:38:07,000 --> 00:38:13,000
+And finally root mean squared error, which is nothing but NP dot square root right off MSE.
+
+753
+00:38:13,000 --> 00:38:15,000
+Then I'm just going to print.
+
+754
+00:38:17,000 --> 00:38:17,000
+MSC.
+
+755
+00:38:19,000 --> 00:38:20,000
+Print m a e.
+
+756
+00:38:23,000 --> 00:38:24,000
+And then print r.m.c.
+
+757
+00:38:24,000 --> 00:38:29,000
+As I said that we really need to check all the parameters over here.
+
+758
+00:38:29,000 --> 00:38:35,000
+Now here you can definitely see that 114 .84 uh, is your mean squared error?
+
+759
+00:38:35,000 --> 00:38:35,000
+Definitely.
+
+760
+00:38:35,000 --> 00:38:41,000
+It has penalized a lot of outliers, you know, whereas in this case here you can see it's almost near
+
+761
+00:38:41,000 --> 00:38:42,000
+by by using mean absolute error and all.
+
+762
+00:38:42,000 --> 00:38:43,000
+Okay.
+
+763
+00:38:43,000 --> 00:38:48,000
+So here, uh, this is what we have actually got with respect to our performance metrics.
+
+764
+00:38:48,000 --> 00:38:52,000
+Now the next thing that we are going to use is something called as uh r square also.
+
+765
+00:38:52,000 --> 00:38:58,000
+So r square, uh, if you remember, uh, the formula for r square, how we are going to use the R square.
+
+766
+00:38:58,000 --> 00:39:01,000
+So here I'm just going to copy and paste the entire formula for you.
+
+767
+00:39:01,000 --> 00:39:03,000
+We have already discussed about this.
+
+768
+00:39:03,000 --> 00:39:07,000
+It is nothing but one minus sum of square residual divided by sum of square total.
+
+769
+00:39:07,000 --> 00:39:08,000
+Right.
+
+770
+00:39:08,000 --> 00:39:11,000
+So here this is the formula that will apply in order to apply.
+
+771
+00:39:11,000 --> 00:39:14,000
+Also we can also use this from my library.
+
+772
+00:39:14,000 --> 00:39:20,000
+So I'll write from sklearn dot matrix import r2 score.
+
+773
+00:39:22,000 --> 00:39:23,000
+R2 score.
+
+774
+00:39:23,000 --> 00:39:24,000
+Right.
+
+775
+00:39:24,000 --> 00:39:26,000
+So it should be metrics.
+
+776
+00:39:26,000 --> 00:39:26,000
+Okay.
+
+777
+00:39:27,000 --> 00:39:32,000
+So this also will look good because now overall we'll be able to get how our model is performing.
+
+778
+00:39:32,000 --> 00:39:37,000
+So finally my score will be equal to R2 underscore score.
+
+779
+00:39:38,000 --> 00:39:42,000
+Is nothing but y underscore test comma y underscore pred.
+
+780
+00:39:42,000 --> 00:39:43,000
+Right.
+
+781
+00:39:43,000 --> 00:39:47,000
+And if I probably print my score, this will be my R2 score.
+
+782
+00:39:47,000 --> 00:39:49,000
+And here I'm getting 73%.
+
+783
+00:39:49,000 --> 00:39:53,000
+And obviously you cannot get a perfect just by linear line.
+
+784
+00:39:54,000 --> 00:39:59,000
+We'll be seeing how we can improve this by using some of the algorithms like polynomial, linear regression,
+
+785
+00:39:59,000 --> 00:40:00,000
+decision trees and all.
+
+786
+00:40:00,000 --> 00:40:04,000
+Many algorithms are going to come up in the further stages, which will try to improve this particular
+
+787
+00:40:04,000 --> 00:40:05,000
+accuracy.
+
+788
+00:40:05,000 --> 00:40:07,000
+But right now I'm getting 0.73.
+
+789
+00:40:07,000 --> 00:40:09,000
+And obviously let's go and find out.
+
+790
+00:40:09,000 --> 00:40:09,000
+One more.
+
+791
+00:40:09,000 --> 00:40:11,000
+That is called adjusted R square.
+
+792
+00:40:11,000 --> 00:40:16,000
+And as you know adjusted R square formula is this which again I have discussed in my theory part right.
+
+793
+00:40:16,000 --> 00:40:21,000
+It is nothing but one minus one minus r square multiplied by n minus one divided by n minus k minus
+
+794
+00:40:21,000 --> 00:40:21,000
+one.
+
+795
+00:40:21,000 --> 00:40:22,000
+Right.
+
+796
+00:40:22,000 --> 00:40:27,000
+R2 is nothing but R2 score of the model number of observation n number of predictor variables.
+
+797
+00:40:27,000 --> 00:40:27,000
+Right?
+
+798
+00:40:27,000 --> 00:40:28,000
+Right.
+
+799
+00:40:28,000 --> 00:40:29,000
+Now I just have one predictor variable.
+
+800
+00:40:29,000 --> 00:40:31,000
+So I don't think so.
+
+801
+00:40:31,000 --> 00:40:36,000
+It will be such a big issue or very big change in the score.
+
+802
+00:40:36,000 --> 00:40:39,000
+So if I probably go and see it is like somewhere around 0.50.
+
+803
+00:40:39,000 --> 00:40:39,000
+Okay.
+
+804
+00:40:39,000 --> 00:40:44,000
+So I have just applied this formula where I have written one minus score length of y, test minus one
+
+805
+00:40:44,000 --> 00:40:44,000
+y.
+
+806
+00:40:44,000 --> 00:40:47,000
+This is basically giving you the number of observation and all.
+
+807
+00:40:47,000 --> 00:40:48,000
+And this is your X test.
+
+808
+00:40:48,000 --> 00:40:49,000
+And this is your other thing.
+
+809
+00:40:49,000 --> 00:40:50,000
+Right.
+
+810
+00:40:50,000 --> 00:40:55,000
+So yes, uh, I think I have covered all the most of the things over here.
+
+811
+00:40:56,000 --> 00:40:59,000
+Uh, uh, we have also seen that.
+
+812
+00:40:59,000 --> 00:40:59,000
+Okay.
+
+813
+00:40:59,000 --> 00:41:01,000
+I've got 0.73, which is good.
+
+814
+00:41:01,000 --> 00:41:05,000
+I've also seen all the performance metrics like mean squared error, mean absolute error, root mean
+
+815
+00:41:05,000 --> 00:41:05,000
+squared error.
+
+816
+00:41:05,000 --> 00:41:07,000
+This is absolutely fine.
+
+817
+00:41:07,000 --> 00:41:10,000
+We have done some kind of visualization analysis and all.
+
+818
+00:41:10,000 --> 00:41:12,000
+Now let's try to see one thing okay.
+
+819
+00:41:12,000 --> 00:41:18,000
+Let's try to do the same thing with OLS technique OLS technique of linear regression.
+
+820
+00:41:18,000 --> 00:41:20,000
+So can we get the same.
+
+821
+00:41:20,000 --> 00:41:22,000
+Because that formula that I derived right.
+
+822
+00:41:22,000 --> 00:41:25,000
+Can we get the same output uh that we are looking for.
+
+823
+00:41:25,000 --> 00:41:34,000
+You know, now in order to implement OLS linear regression, I will say import Statsmodels dot API as
+
+824
+00:41:34,000 --> 00:41:35,000
+SM okay.
+
+825
+00:41:35,000 --> 00:41:36,000
+And I'm going to execute it.
+
+826
+00:41:36,000 --> 00:41:41,000
+And now I'll just use my model is equal to this model.
+
+827
+00:41:41,000 --> 00:41:45,000
+Will uh, this API that I'm actually, uh, using.
+
+828
+00:41:45,000 --> 00:41:45,000
+Right.
+
+829
+00:41:45,000 --> 00:41:50,000
+Or this uh, library that I'm using, this has a library which is called as OLS.
+
+830
+00:41:50,000 --> 00:41:55,000
+And, you know, in OLS, all we need to give is with respect to your training data.
+
+831
+00:41:55,000 --> 00:42:01,000
+So if you probably go and see over here, OLS, here, you have something called as endog and xog.
+
+832
+00:42:01,000 --> 00:42:02,000
+Right.
+
+833
+00:42:02,000 --> 00:42:05,000
+Endog basically means 1D indigenous response variable.
+
+834
+00:42:05,000 --> 00:42:06,000
+That is my output variable.
+
+835
+00:42:06,000 --> 00:42:09,000
+Xog basically means my true input variable.
+
+836
+00:42:09,000 --> 00:42:09,000
+Right.
+
+837
+00:42:09,000 --> 00:42:12,000
+So here I'm basically going to give my X train.
+
+838
+00:42:12,000 --> 00:42:17,000
+And then I'm just going to do dot fit on this like how we did for linear regression.
+
+839
+00:42:17,000 --> 00:42:19,000
+Once I do this I will get my model.
+
+840
+00:42:19,000 --> 00:42:24,000
+And all I have to do for prediction I will do model dot predict on.
+
+841
+00:42:25,000 --> 00:42:26,000
+X underscore test.
+
+842
+00:42:26,000 --> 00:42:29,000
+And this will basically give my prediction value right.
+
+843
+00:42:29,000 --> 00:42:31,000
+This will give my prediction value.
+
+844
+00:42:31,000 --> 00:42:37,000
+So if I probably execute this print prediction you will be able to see the prediction also.
+
+845
+00:42:38,000 --> 00:42:38,000
+Perfect.
+
+846
+00:42:38,000 --> 00:42:39,000
+So these are my predictions.
+
+847
+00:42:39,000 --> 00:42:46,000
+Now let's do one thing okay I'm just going to print my model summary over here okay.
+
+848
+00:42:47,000 --> 00:42:50,000
+In OLS and see whether I'm getting the same thing.
+
+849
+00:42:50,000 --> 00:42:56,000
+What I did with the help of linear regression using gradient descent.
+
+850
+00:42:56,000 --> 00:43:00,000
+So, uh, again, I'm printing this now here, I'll just zoom out here.
+
+851
+00:43:00,000 --> 00:43:05,000
+You can see that there is one feature X1, and it is having coefficient of 7.29.
+
+852
+00:43:05,000 --> 00:43:08,000
+Now is this matching with this or not.
+
+853
+00:43:08,000 --> 00:43:09,000
+We'll try to see.
+
+854
+00:43:09,000 --> 00:43:15,000
+So if you go over here here also I'm getting coefficient as 7.298 which is quite amazing.
+
+855
+00:43:15,000 --> 00:43:20,000
+Now you can see the proof that with the help of OLS also I'm getting the same coefficient.
+
+856
+00:43:20,000 --> 00:43:22,000
+And yes there are some more parameters over here.
+
+857
+00:43:22,000 --> 00:43:23,000
+Right.
+
+858
+00:43:23,000 --> 00:43:26,000
+They are like r squared value adjusted r squared value right.
+
+859
+00:43:27,000 --> 00:43:31,000
+F statistics value, and this is specifically for uncentered centered data.
+
+860
+00:43:31,000 --> 00:43:32,000
+It is not there.
+
+861
+00:43:32,000 --> 00:43:33,000
+Right.
+
+862
+00:43:33,000 --> 00:43:35,000
+So all these things here you can basically see that.
+
+863
+00:43:35,000 --> 00:43:38,000
+But at the end of the day we are getting a coefficient which is 17.29 right.
+
+864
+00:43:38,000 --> 00:43:43,000
+Which is approximately equal to this particular coefficient that we got with linear regression.
+
+865
+00:43:43,000 --> 00:43:44,000
+Okay.
+
+866
+00:43:44,000 --> 00:43:46,000
+So this is the most important point with respect to this.
+
+867
+00:43:46,000 --> 00:43:52,000
+That basically means with the help of OLS also we are able to get some good values.
+
+868
+00:43:52,000 --> 00:43:52,000
+Right.
+
+869
+00:43:52,000 --> 00:43:53,000
+Good, good.
+
+870
+00:43:53,000 --> 00:43:58,000
+Uh, because almost all OLS and this sklearn works in the same strategy.
+
+871
+00:43:58,000 --> 00:43:58,000
+Okay.
+
+872
+00:43:58,000 --> 00:44:03,000
+Now till here we have discussed about so many things right now.
+
+873
+00:44:03,000 --> 00:44:06,000
+What how to do the prediction for the new data.
+
+874
+00:44:06,000 --> 00:44:11,000
+So this is super super important prediction for new data.
+
+875
+00:44:12,000 --> 00:44:16,000
+Right now let's say that I get a new weight okay.
+
+876
+00:44:16,000 --> 00:44:18,000
+Let's say my weight value over here.
+
+877
+00:44:19,000 --> 00:44:22,000
+And in order to do the prediction I will write regression dot predict.
+
+878
+00:44:23,000 --> 00:44:24,000
+And my new weight value.
+
+879
+00:44:24,000 --> 00:44:25,000
+My new weight value.
+
+880
+00:44:25,000 --> 00:44:28,000
+Always make sure this you are providing in two dimension again right.
+
+881
+00:44:28,000 --> 00:44:32,000
+So it should be let's say I want to predict it for 72 weight.
+
+882
+00:44:32,000 --> 00:44:34,000
+What should be my output.
+
+883
+00:44:34,000 --> 00:44:36,000
+So here you will be able to see the output.
+
+884
+00:44:36,000 --> 00:44:41,000
+And now guys here you can see that after prediction it is showing 1401.
+
+885
+00:44:41,000 --> 00:44:41,000
+Oh my god.
+
+886
+00:44:41,000 --> 00:44:49,000
+This basically means that the person who is having a weight of 72 is getting a height of 14 zero one
+
+887
+00:44:49,000 --> 00:44:49,000
+centimeters.
+
+888
+00:44:49,000 --> 00:44:51,000
+So what mistake did we do?
+
+889
+00:44:52,000 --> 00:44:55,000
+You know why it is basically giving this kind of output?
+
+890
+00:44:55,000 --> 00:44:56,000
+The answer is very simple guys.
+
+891
+00:44:56,000 --> 00:45:01,000
+We missed a very important step which is called as standardization.
+
+892
+00:45:01,000 --> 00:45:03,000
+See we did this standardization right.
+
+893
+00:45:03,000 --> 00:45:09,000
+And right now my data points are not, you know, standardized down or normalized in this particular,
+
+894
+00:45:09,000 --> 00:45:10,000
+uh, range.
+
+895
+00:45:10,000 --> 00:45:11,000
+Right.
+
+896
+00:45:11,000 --> 00:45:12,000
+So what do we do.
+
+897
+00:45:12,000 --> 00:45:14,000
+We will again use scalar dot transform.
+
+898
+00:45:14,000 --> 00:45:21,000
+So here I will just copy this and I will write over here simple scalar dot transform.
+
+899
+00:45:21,000 --> 00:45:23,000
+And I will give this value inside this.
+
+900
+00:45:23,000 --> 00:45:25,000
+Now once I give this value inside.
+
+901
+00:45:26,000 --> 00:45:29,000
+Then you will be able to see I will be getting a good value.
+
+902
+00:45:29,000 --> 00:45:34,000
+So now this is the correct output with respect to this particular data right now.
+
+903
+00:45:34,000 --> 00:45:39,000
+Just imagine if you did not remember that scaling part you had worried, right?
+
+904
+00:45:39,000 --> 00:45:39,000
+Krish?
+
+905
+00:45:39,000 --> 00:45:40,000
+What happened?
+
+906
+00:45:40,000 --> 00:45:40,000
+Why?
+
+907
+00:45:40,000 --> 00:45:41,000
+I'm getting such a high value.
+
+908
+00:45:41,000 --> 00:45:42,000
+Right.
+
+909
+00:45:42,000 --> 00:45:46,000
+So always make sure that whenever you are doing some kind of predictions, okay?
+
+910
+00:45:46,000 --> 00:45:53,000
+You have to make sure that this problem, this scaling transformation needs to be always done.
+
+911
+00:45:53,000 --> 00:45:54,000
+Okay.
+
+912
+00:45:54,000 --> 00:45:57,000
+So this is super, super important right now.
+
+913
+00:45:57,000 --> 00:45:58,000
+This was all about this.
+
+914
+00:45:58,000 --> 00:46:04,000
+You know the entire linear regression model, simple linear regression model where we took a simple
+
+915
+00:46:04,000 --> 00:46:07,000
+data set and we tried to see much and much more of information.
+
+916
+00:46:07,000 --> 00:46:09,000
+And we tried to do the prediction.
+
+917
+00:46:09,000 --> 00:46:11,000
+So I hope you have understood this.
+
+918
+00:46:11,000 --> 00:46:16,000
+In our next video we are going to see a problem statement where we have multiple features and we'll
+
+919
+00:46:16,000 --> 00:46:19,000
+try to implement multiple linear regression.
+
+920
+00:46:19,000 --> 00:46:23,000
+And we'll also try to see with this OLS whether we will be able to get the same output or not.
+
+921
+00:46:23,000 --> 00:46:25,000
+So yes, I hope you like this video.
+
+922
+00:46:25,000 --> 00:46:26,000
+I will see you all in the next video.
+
+923
+00:46:26,000 --> 00:46:27,000
+Thank.
+

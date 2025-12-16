@@ -1,0 +1,5 @@
+n=str(input("enter str"))
+words=set(n.split())
+aa=sorted(words)
+aaa=" ".join(aa)
+print(aaa)
